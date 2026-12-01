@@ -24,6 +24,8 @@ use Crovver\Types\GetSubscriptionsResponse;
 use Crovver\Types\ProrationCheckoutResponse;
 use Crovver\Types\GetSupportedProvidersResponse;
 use Crovver\Types\GetTenantResponse;
+use Crovver\Types\UpdateTenantRequest;
+use Crovver\Types\UpdateTenantResponse;
 use Crovver\Types\RecordUsageResponse;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
@@ -61,6 +63,18 @@ class CrovverClient
     {
         $data = $this->post('/api/public/tenants', $request->toArray(), retry: true);
         return CreateTenantResponse::fromArray($data);
+    }
+
+    /**
+     * Update a customer you created: its name, email, phone, description or country. Only the fields set on the
+     * request are sent; '' clears one.
+     *
+     * @throws CrovverError 404 TENANT_NOT_FOUND, 409 PHONE_IN_USE, 400 VALIDATION_ERROR (also when nothing is set)
+     */
+    public function updateTenant(string $externalTenantId, UpdateTenantRequest $request): UpdateTenantResponse
+    {
+        $data = $this->patch('/api/public/tenants/' . rawurlencode($externalTenantId), $request->toArray(), retry: true);
+        return UpdateTenantResponse::fromArray($data);
     }
 
     public function getTenant(string $externalTenantId): GetTenantResponse
@@ -467,6 +481,15 @@ class CrovverClient
     private function post(string $path, array $body = [], bool $retry = true): array
     {
         return $this->request('POST', $path, body: $body, retry: $retry);
+    }
+
+    /**
+     * @param array<string, mixed> $body
+     * @return array<string, mixed>
+     */
+    private function patch(string $path, array $body = [], bool $retry = true): array
+    {
+        return $this->request('PATCH', $path, body: $body, retry: $retry);
     }
 
     /**

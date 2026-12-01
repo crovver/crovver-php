@@ -20,6 +20,8 @@ class Tenant
         public readonly ?string $description = null,
         /** ISO 3166-1 alpha-2, upper-case. */
         public readonly ?string $countryCode = null,
+        /** The customer's billing email, or null. */
+        public readonly ?string $email = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -36,6 +38,7 @@ class Tenant
             phone: $data['phone'] ?? null,
             description: $data['description'] ?? null,
             countryCode: $data['countryCode'] ?? null,
+            email: $data['email'] ?? null,
         );
     }
 }
