@@ -65,6 +65,7 @@ $response = $client->createTenant(new CreateTenantRequest(
     ownerName: 'Jane Doe',          // optional
     slug: 'acme-corp',              // optional
     metadata: ['plan' => 'trial'],  // optional
+    ownerPhone: '+14155550123',     // optional, with country code
 ));
 
 echo $response->tenant->id;
@@ -94,6 +95,7 @@ echo $response->organization['type']; // "b2b" or "d2c"
 | `ownerName`           | `string\|null` | No       | Owner display name              |
 | `slug`                | `string\|null` | No       | URL-safe identifier             |
 | `metadata`            | `array\|null`  | No       | Arbitrary key-value pairs       |
+| `ownerPhone`          | `string\|null` | No       | Phone with country code, e.g. `+14155550123`. Stored as E.164; unique per organization (409 `PHONE_IN_USE`) |
 
 ---
 
