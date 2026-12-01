@@ -55,6 +55,7 @@ Tenants represent your customers (organisations in B2B, users in D2C).
 
 ```php
 use Crovver\Types\CreateTenantRequest;
+use Crovver\Types\UpdateTenantRequest;
 
 // Create a tenant
 $response = $client->createTenant(new CreateTenantRequest(
@@ -70,6 +71,13 @@ $response = $client->createTenant(new CreateTenantRequest(
 
 echo $response->tenant->id;
 echo $response->tenant->externalTenantId;
+
+// Update a tenant: only the fields you set are sent; '' clears one
+$response = $client->updateTenant('org_123', new UpdateTenantRequest(
+    phone: '+14155550123',
+    email: 'billing@acme.com',
+));
+echo $response->tenant->phone;
 
 // Get a tenant by external ID
 $response = $client->getTenant('org_123');
