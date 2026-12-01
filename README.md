@@ -55,6 +55,7 @@ Tenants represent your customers (organisations in B2B, users in D2C).
 
 ```php
 use Crovver\Types\CreateTenantRequest;
+use Crovver\Types\UpdateTenantRequest;
 
 // Create a tenant
 $response = $client->createTenant(new CreateTenantRequest(
@@ -65,10 +66,18 @@ $response = $client->createTenant(new CreateTenantRequest(
     ownerName: 'Jane Doe',          // optional
     slug: 'acme-corp',              // optional
     metadata: ['plan' => 'trial'],  // optional
+    ownerPhone: '+14155550123',     // optional, with country code
 ));
 
 echo $response->tenant->id;
 echo $response->tenant->externalTenantId;
+
+// Update a tenant: only the fields you set are sent; '' clears one
+$response = $client->updateTenant('org_123', new UpdateTenantRequest(
+    phone: '+14155550123',
+    email: 'billing@acme.com',
+));
+echo $response->tenant->phone;
 
 // Get a tenant by external ID
 $response = $client->getTenant('org_123');
@@ -94,6 +103,9 @@ echo $response->organization['name'];
 | `ownerName`           | `string\|null` | No       | Owner display name              |
 | `slug`                | `string\|null` | No       | URL-safe identifier             |
 | `metadata`            | `array\|null`  | No       | Arbitrary key-value pairs       |
+| `ownerPhone`          | `string\|null` | No       | Phone with country code, e.g. `+14155550123`. Stored as E.164; unique per organization (409 `PHONE_IN_USE`) |
+| `description`         | `string\|null` | No       | Shown on the customer's page (≤ 2000 chars) |
+| `countryCode`         | `string\|null` | No       | ISO 3166-1 alpha-2, e.g. `US`   |
 
 ---
 

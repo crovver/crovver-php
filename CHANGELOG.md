@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0] - 2026-12-02
+### Added
+- `CreateTenantRequest::$ownerPhone`: create a customer with a phone number (with country code), with or without an email. Needs a Crovver server with migration 066.
+- `Tenant::$phone`: the customer's phone (E.164), or null.
+- `CreateTenantRequest::$description` and `::$countryCode`, both optional, and the same on `Tenant`. These set the rest of what the customer page shows.
+- `updateTenant($externalTenantId, new UpdateTenantRequest(...))` → `UpdateTenantResponse`: change a customer's name, email, phone, description or country after creating it. Only the fields you set are sent; `''` clears one. Needs a Crovver server with `PATCH /api/public/tenants/{externalTenantId}`.
+- `Tenant::$email`: the customer's billing email.
+
 ## [2.0.0] - Unreleased
 
 The SDK for the revamped Crovver server. Release only after that server release: an older server rejects a D2C
