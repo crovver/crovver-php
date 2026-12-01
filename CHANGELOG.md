@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.1.0] - 2026-12-02
+### Added
+- `CreateTenantRequest::$ownerPhone`: create a customer with a phone number (with country code), with or without an email. Needs a Crovver server with migration 066.
+- `Tenant::$phone`: the customer's phone (E.164), or null.
+
 ## [2.0.0] - Unreleased
 
 The SDK for the revamped Crovver server. Release only after that server release: an older server rejects a D2C

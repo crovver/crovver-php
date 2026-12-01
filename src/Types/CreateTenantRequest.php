@@ -20,6 +20,11 @@ class CreateTenantRequest
         public readonly ?string $slug = null,
         /** @var array<string, mixed>|null */
         public readonly ?array $metadata = null,
+        /**
+         * Phone number with its country code, e.g. "+14155550123" (spaces, dashes, dots and brackets are fine).
+         * Optional, like ownerEmail; a customer may have either, both or neither. Stored only — Crovver sends no SMS.
+         */
+        public readonly ?string $ownerPhone = null,
     ) {}
 
     /** @return array<string, mixed> */
@@ -33,6 +38,7 @@ class CreateTenantRequest
             'ownerName'           => $this->ownerName,
             'slug'                => $this->slug,
             'metadata'            => $this->metadata,
+            'ownerPhone'          => $this->ownerPhone,
         ], fn($v) => $v !== null);
     }
 }
