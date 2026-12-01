@@ -17,6 +17,9 @@ class Tenant
         public readonly ?array $metadata = null,
         /** E.164, e.g. "+14155550123"; null when the customer has no phone on file. */
         public readonly ?string $phone = null,
+        public readonly ?string $description = null,
+        /** ISO 3166-1 alpha-2, upper-case. */
+        public readonly ?string $countryCode = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -31,6 +34,8 @@ class Tenant
             createdAt: $data['createdAt'],
             metadata: $data['metadata'] ?? null,
             phone: $data['phone'] ?? null,
+            description: $data['description'] ?? null,
+            countryCode: $data['countryCode'] ?? null,
         );
     }
 }

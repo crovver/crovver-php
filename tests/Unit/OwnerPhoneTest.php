@@ -43,3 +43,25 @@ it('reads phone from a tenant response, and null from an older server that does 
     expect(Tenant::fromArray($base + ['phone' => '+14155550123'])->phone)->toBe('+14155550123');
     expect(Tenant::fromArray($base)->phone)->toBeNull();
 });
+
+it('sends description and countryCode when given, and leaves them out otherwise', function () {
+    $body = (new CreateTenantRequest(
+        externalTenantId: 'm_1',
+        name: 'Stamp Shop',
+        externalUserId: 'u_1',
+        description: 'Wholesale stamps',
+        countryCode: 'US',
+    ))->toArray();
+    expect($body['description'])->toBe('Wholesale stamps');
+    expect($body['countryCode'])->toBe('US');
+
+    $plain = (new CreateTenantRequest(externalTenantId: 'm_1', name: 'N', externalUserId: 'u_1'))->toArray();
+    expect($plain)->not->toHaveKeys(['description', 'countryCode']);
+});
+
+it('reads description and countryCode from a tenant response, null when absent', function () {
+    $base = ['id' => 't', 'externalTenantId' => 'm_1', 'name' => 'N', 'slug' => 's', 'isActive' => true, 'createdAt' => '2026-12-01'];
+    $tenant = Tenant::fromArray($base + ['description' => 'D', 'countryCode' => 'US']);
+    expect([$tenant->description, $tenant->countryCode])->toBe(['D', 'US']);
+    expect(Tenant::fromArray($base)->countryCode)->toBeNull();
+});

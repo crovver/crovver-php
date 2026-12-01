@@ -20,6 +20,10 @@ class CreateTenantRequest
          * Optional, like ownerEmail; a customer may have either, both or neither. Stored only — Crovver sends no SMS.
          */
         public readonly ?string $ownerPhone = null,
+        /** Free text shown on the customer's page in the Crovver dashboard (up to 2000 characters). Optional. */
+        public readonly ?string $description = null,
+        /** The customer's country, ISO 3166-1 alpha-2, e.g. "US". Optional. */
+        public readonly ?string $countryCode = null,
     ) {}
 
     /** @return array<string, mixed> */
@@ -34,6 +38,8 @@ class CreateTenantRequest
             'slug'                => $this->slug,
             'metadata'            => $this->metadata,
             'ownerPhone'          => $this->ownerPhone,
+            'description'         => $this->description,
+            'countryCode'         => $this->countryCode,
         ], fn($v) => $v !== null);
     }
 }
